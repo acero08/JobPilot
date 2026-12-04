@@ -1,0 +1,85 @@
+/* Design tokens. Every color, size and duration used by the UI comes from here,
+   so light and dark themes only need to redefine these values. */
+:root {
+  color-scheme: light dark;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  --duration: 150ms;
+
+  /* Light theme. Text colors meet WCAG AA (4.5:1) on --surface and --bg. */
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --border: #e1e4e8;
+  --border-strong: #c7ccd4;
+  --text: #1a1d21;
+  --text-muted: #555d6a;
+  --accent: #3b5bdb;
+  --accent-hover: #3049bf;
+  --accent-contrast: #ffffff;
+  --accent-soft: #edf1ff;
+  --accent-text: #2f48b8;
+  --success-text: #23733a;
+  --success-soft: #e9f8ee;
+  --warning-text: #7a4f00;
+  --warning-soft: #fff7e0;
+  --warning-border: #e9c46a;
+  --danger: #c92a2a;
+  --danger-text: #b02525;
+  --danger-soft: #fff0f0;
+  --danger-border: #f1b0b0;
+  --focus-ring: 0 0 0 3px rgb(59 91 219 / 0.35);
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 0.06);
+  --shadow: 0 2px 8px rgb(16 24 40 / 0.08);
+  --shadow-lg: 0 12px 32px rgb(16 24 40 / 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111317;
+    --surface: #181b20;
+    --surface-2: #21252c;
+    --border: #2b3038;
+    --border-strong: #3d434d;
+    --text: #e7e9ec;
+    --text-muted: #a6aeba;
+    --accent: #4263eb;
+    --accent-hover: #5373f0;
+    --accent-contrast: #ffffff;
+    --accent-soft: #1d2747;
+    --accent-text: #a3b4ff;
+    --success-text: #7bdc93;
+    --success-soft: #142a1c;
+    --warning-text: #f0c75e;
+    --warning-soft: #2b2411;
+    --warning-border: #6e5617;
+    --danger: #e03131;
+    --danger-text: #ff8f8f;
+    --danger-soft: #2d1618;
+    --danger-border: #6b2b2e;
+    --focus-ring: 0 0 0 3px rgb(130 154 255 / 0.45);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow: 0 2px 8px rgb(0 0 0 / 0.45);
+    --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.55);
+  }
+}
