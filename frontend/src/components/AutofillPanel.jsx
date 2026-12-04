@@ -96,7 +96,10 @@ export default function AutofillPanel({ profiles, selectedId }) {
 
       <Field label="Application page URL" type="url" value={url} onChange={setUrl}
         placeholder="https://boards.greenhouse.io/acme/jobs/123" inputClassName="input-url" />
-      {host && atsDomains.length > 0 && <HostBanner host={host} known={hostKnown} prefix="Target" />}
+      {/* After a run the result banner names the host, so the preview banner would repeat it. */}
+      {host && atsDomains.length > 0 && !(report && report.host === host) && (
+        <HostBanner host={host} known={hostKnown} prefix="Target" />
+      )}
 
       <SelectField label="Profile to use" placeholder="Select a profile…"
         value={pid ? String(pid) : ""} onChange={(v) => setPid(v ? Number(v) : null)}

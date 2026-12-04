@@ -48,6 +48,8 @@
 .profile-item.is-active .profile-name { color: var(--accent-text); }
 .profile-name { font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .profile-chips { display: flex; flex-wrap: wrap; gap: var(--sp-1); max-width: 100%; }
+/* Chips sit on hover and active backgrounds, so they get their own surface and border. */
+.profile-item .chip { background: var(--surface); border: 1px solid var(--border); }
 .profile-meta { font-size: var(--fs-xs); color: var(--text-muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Below this width the autofill panel moves under the editor. */
