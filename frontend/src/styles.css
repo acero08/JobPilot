@@ -3,22 +3,4 @@
 @import "./styles/components.css";
 @import "./styles/layout.css";
 @import "./styles/editor.css";
-
-h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.field span { font-size: 12px; color: var(--text-muted); text-transform: capitalize; }
-.row { display: flex; gap: 12px; align-items: center; margin: 8px 0; }
-.ok { color: var(--success-text); }
-.err { color: var(--danger-text); }
-.hint { color: var(--text-muted); font-size: 12px; }
-.ranked { list-style: none; padding: 0; margin: 8px 0; }
-.ranked li { padding: 6px 8px; border-radius: 6px; cursor: pointer; }
-.ranked li.sel { background: var(--accent-soft); }
-.ranked small { color: var(--text-muted); display: block; }
-.report { margin-top: 12px; background: var(--surface-2); padding: 10px; border-radius: 8px; max-height: 320px; overflow: auto; }
-.report ul { margin: 4px 0 10px; padding-left: 4px; list-style: none; }
-.warn { background: var(--warning-soft); border: 1px solid var(--warning-border); color: var(--warning-text); padding: 8px 10px; border-radius: 6px; font-size: 13px; }
-.target { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; margin-bottom: 10px; border-radius: 6px; background: var(--accent-soft); border: 1px solid var(--accent); }
-.target b { font-size: 16px; word-break: break-all; }
-.target small { color: var(--text-muted); }
-.target.unknown { background: var(--warning-soft); border-color: var(--warning-border); }
+@import "./styles/autofill.css";
