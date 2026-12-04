@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "./api";
+import Sidebar from "./components/Sidebar";
 
 const blank = () => ({
   name: "New profile", job_types: [], locations: [], keywords: [], accepts_remote: true,
@@ -53,7 +54,7 @@ function Editor({ profile, onSaved, onDeleted }) {
     <div className="editor">
       <div className="row">
         <Field label="Profile name" value={p.name} onChange={(v) => set("name", v)} />
-        <button className="danger" onClick={async () => { if (confirm("Delete this profile?")) { await api.remove(p.id); onDeleted(p.id); } }}>Delete</button>
+        <button className="btn btn-danger" onClick={async () => { if (confirm("Delete this profile?")) { await api.remove(p.id); onDeleted(p.id); } }}>Delete</button>
       </div>
 
       <h3>Targeting</h3>
@@ -92,7 +93,7 @@ function Editor({ profile, onSaved, onDeleted }) {
       <h3>Cover letter</h3>
       <Field label="Template text" area wide value={p.cover_letter} onChange={(v) => set("cover_letter", v)} />
 
-      <div className="row"><button className="primary" onClick={save}>Save profile</button><span className="ok">{msg}</span></div>
+      <div className="row"><button className="btn btn-primary" onClick={save}>Save profile</button><span className="ok">{msg}</span></div>
     </div>
   );
 }
@@ -132,7 +133,7 @@ function AutofillPanel({ profiles, selectedId }) {
       </div>
       <div className="row">
         <label><input type="checkbox" checked={remote} onChange={(e) => setRemote(e.target.checked)} /> Remote</label>
-        <button onClick={suggest}>Suggest best profile</button>
+        <button className="btn" onClick={suggest}>Suggest best profile</button>
       </div>
       {ranked.length > 0 && (
         <ul className="ranked">
@@ -156,7 +157,7 @@ function AutofillPanel({ profiles, selectedId }) {
           confirm it is the employer's real application page before continuing.
         </p>
       )}
-      <button className="primary" disabled={!pid || !url || busy} onClick={run}>{busy ? "Filling…" : "Open & autofill"}</button>
+      <button className="btn btn-primary" disabled={!pid || !url || busy} onClick={run}>{busy ? "Filling…" : "Open & autofill"}</button>
       <p className="hint">A browser window opens, fills what it can and stops. You review and click Submit yourself.</p>
       {err && <p className="err">{err}</p>}
       {report && (
@@ -179,30 +180,46 @@ function AutofillPanel({ profiles, selectedId }) {
 export default function App() {
   const [profiles, setProfiles] = useState([]);
   const [sel, setSel] = useState(null);
-  const load = async () => { const l = await api.list(); setProfiles(l); return l; };
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [creating, setCreating] = useState(false);
+
+  const load = async () => {
+    try {
+      const l = await api.list();
+      setProfiles(l); setLoadError("");
+      return l;
+    } catch (e) {
+      setLoadError(e.message);
+      return [];
+    } finally {
+      setLoading(false);
+    }
+  };
   useEffect(() => { load().then((l) => l[0] && setSel(l[0].id)); }, []);
   const current = profiles.find((p) => p.id === sel);
 
-  const add = async () => { const p = await api.create(blank()); await load(); setSel(p.id); };
+  const add = async () => {
+    setCreating(true);
+    try { const p = await api.create(blank()); await load(); setSel(p.id); } finally { setCreating(false); }
+  };
   const dup = async () => { const { id, resume_file, resume_name, ...rest } = current; const p = await api.create({ ...rest, name: rest.name + " (copy)" }); await load(); setSel(p.id); };
 
   return (
     <div className="app">
-      <aside>
-        <h1>JobPilot</h1>
-        {profiles.map((p) => (
-          <div key={p.id} className={"item" + (p.id === sel ? " active" : "")} onClick={() => setSel(p.id)}>
-            <b>{p.name}</b>
-            <small>{csv(p.job_types) || "no job types"} · {csv(p.locations) || "no locations"}</small>
-          </div>
-        ))}
-        <button onClick={add}>+ New profile</button>
-        {current && <button onClick={dup}>Duplicate selected</button>}
-      </aside>
-      <main>
-        {current ? <Editor profile={current} onSaved={load} onDeleted={async () => { const l = await load(); setSel(l[0]?.id ?? null); }} /> : <p>Create your first profile to get started.</p>}
-      </main>
-      <section><AutofillPanel profiles={profiles} selectedId={sel} /></section>
+      <Sidebar profiles={profiles} loading={loading} error={loadError} onRetry={load}
+        selectedId={sel} onSelect={setSel} onCreate={add} creating={creating} />
+      <div className="workspace">
+        <main className="main">
+          {current ? (
+            <>
+              <button className="btn btn-sm" onClick={dup}>Duplicate profile</button>
+              <Editor profile={current} onSaved={load} onDeleted={async () => { const l = await load(); setSel(l[0]?.id ?? null); }} />
+            </>
+          ) : <p>Create your first profile to get started.</p>}
+        </main>
+        <aside className="autofill" aria-label="Autofill"><AutofillPanel profiles={profiles} selectedId={sel} /></aside>
+      </div>
     </div>
   );
 }

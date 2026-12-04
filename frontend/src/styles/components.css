@@ -1,0 +1,91 @@
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-height: 36px; padding: 0 var(--sp-4);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text);
+  font-weight: 500; white-space: nowrap; cursor: pointer;
+  transition: background var(--duration), border-color var(--duration), color var(--duration);
+}
+.btn:hover:not(:disabled) { background: var(--surface-2); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-sm { min-height: 30px; padding: 0 var(--sp-3); font-size: var(--fs-sm); }
+.btn-lg { min-height: 44px; padding: 0 var(--sp-5); font-size: var(--fs-lg); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-danger { color: var(--danger-text); border-color: var(--danger-border); background: transparent; }
+.btn-danger:hover:not(:disabled) { background: var(--danger-soft); }
+.btn-danger-solid { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn-danger-solid:hover:not(:disabled) { background: var(--danger); filter: brightness(1.08); }
+.btn-ghost { border-color: transparent; background: transparent; }
+
+.icon-btn {
+  position: relative; display: inline-grid; place-items: center;
+  width: 32px; height: 32px; border-radius: var(--radius-sm);
+  border: 1px solid transparent; background: transparent; color: var(--text-muted); cursor: pointer;
+  transition: background var(--duration), color var(--duration);
+}
+.icon-btn:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+
+/* Tooltip for icon-only controls, shown on hover and keyboard focus. */
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  padding: 3px var(--sp-2); border-radius: var(--radius-sm);
+  background: var(--text); color: var(--surface); font-size: var(--fs-xs); white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity var(--duration);
+}
+[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; }
+
+/* Chips */
+.chip {
+  display: inline-flex; align-items: center; gap: var(--sp-1);
+  max-width: 100%; padding: 1px var(--sp-2);
+  border-radius: var(--radius-pill); font-size: var(--fs-xs); font-weight: 500;
+  background: var(--surface-2); color: var(--text-muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.chip-accent { background: var(--accent-soft); color: var(--accent-text); }
+.chip-success { background: var(--success-soft); color: var(--success-text); }
+.chip-warning { background: var(--warning-soft); color: var(--warning-text); }
+.chip-danger { background: var(--danger-soft); color: var(--danger-text); }
+
+/* Notices */
+.notice {
+  display: flex; align-items: flex-start; gap: var(--sp-2);
+  padding: var(--sp-3); border-radius: var(--radius); border: 1px solid;
+  font-size: var(--fs-sm);
+}
+.notice > svg { flex: none; margin-top: 2px; }
+.notice > p { flex: 1; }
+.notice .btn { align-self: center; }
+.notice-danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger-text); }
+.notice-warning { background: var(--warning-soft); border-color: var(--warning-border); color: var(--warning-text); }
+.notice-info { background: var(--surface-2); border-color: var(--border); color: var(--text-muted); }
+
+/* Loading */
+.spinner {
+  display: inline-block; width: 14px; height: 14px; flex: none;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2), var(--border), var(--surface-2));
+  background-size: 200% 100%; border-radius: var(--radius);
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* Empty states */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center; gap: var(--sp-2);
+  padding: var(--sp-6) var(--sp-4); text-align: center; color: var(--text-muted);
+}
+.empty-icon {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 50%; background: var(--surface-2); color: var(--text-muted);
+}
+.empty-title { font-weight: 600; color: var(--text); }
+.empty-text { font-size: var(--fs-sm); max-width: 32ch; }
