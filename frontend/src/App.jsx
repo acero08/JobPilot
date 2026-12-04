@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "./api";
+import ProfileEditor from "./components/ProfileEditor";
 import Sidebar from "./components/Sidebar";
 
 const blank = () => ({
@@ -12,89 +13,13 @@ const blank = () => ({
 const hostOf = (u) => { try { return new URL(u).hostname.toLowerCase(); } catch { return ""; } };
 const onAllowlist = (host, domains) => domains.some((d) => host === d || host.endsWith("." + d));
 
-const csv = (a) => (a || []).join(", ");
-const unCsv = (s) => s.split(",").map((x) => x.trim()).filter(Boolean);
 
-function Field({ label, value, onChange, wide, area }) {
-  const Tag = area ? "textarea" : "input";
+function Field({ label, value, onChange, wide }) {
   return (
-    <label className={"field" + (wide ? " wide" : "")}>
+    <label className={"field" + (wide ? " field-wide" : "")}>
       <span>{label}</span>
-      <Tag value={value || ""} onChange={(e) => onChange(e.target.value)} rows={area ? 6 : undefined} />
+      <input value={value || ""} onChange={(e) => onChange(e.target.value)} />
     </label>
-  );
-}
-
-function YesNo({ label, value, onChange }) {
-  return (
-    <label className="field">
-      <span>{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
-        <option>Yes</option><option>No</option>
-      </select>
-    </label>
-  );
-}
-
-function Editor({ profile, onSaved, onDeleted }) {
-  const [p, setP] = useState(profile);
-  const [msg, setMsg] = useState("");
-  useEffect(() => { setP(profile); setMsg(""); }, [profile.id]);
-  const set = (k, v) => setP({ ...p, [k]: v });
-  const sub = (g, k, v) => setP({ ...p, [g]: { ...p[g], [k]: v } });
-
-  const save = async () => { const s = await api.save(p.id, p); setP(s); onSaved(s); setMsg("Saved"); };
-  const upload = async (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    await save();
-    const s = await api.upload(p.id, f); setP(s); onSaved(s); setMsg("Resume uploaded");
-  };
-
-  return (
-    <div className="editor">
-      <div className="row">
-        <Field label="Profile name" value={p.name} onChange={(v) => set("name", v)} />
-        <button className="btn btn-danger" onClick={async () => { if (confirm("Delete this profile?")) { await api.remove(p.id); onDeleted(p.id); } }}>Delete</button>
-      </div>
-
-      <h3>Targeting</h3>
-      <div className="grid">
-        <Field label="Job types (comma separated)" value={csv(p.job_types)} onChange={(v) => set("job_types", unCsv(v))} />
-        <Field label="Locations (comma separated)" value={csv(p.locations)} onChange={(v) => set("locations", unCsv(v))} />
-        <Field label="Extra keywords" value={csv(p.keywords)} onChange={(v) => set("keywords", unCsv(v))} />
-        <label className="field"><span>Remote roles</span>
-          <select value={p.accepts_remote ? "Yes" : "No"} onChange={(e) => set("accepts_remote", e.target.value === "Yes")}><option>Yes</option><option>No</option></select>
-        </label>
-      </div>
-
-      <h3>Resume</h3>
-      <div className="row">
-        <span>{p.resume_name ? `📄 ${p.resume_name}` : "No resume uploaded yet"}</span>
-        <input type="file" accept=".pdf,.doc,.docx" onChange={upload} />
-      </div>
-
-      <h3>Personal info</h3>
-      <div className="grid">
-        {Object.keys(p.personal).map((k) => (
-          <Field key={k} label={k.replace(/_/g, " ")} value={p.personal[k]} onChange={(v) => sub("personal", k, v)} />
-        ))}
-      </div>
-
-      <h3>Common answers</h3>
-      <div className="grid">
-        <YesNo label="Authorized to work" value={p.answers.work_authorized} onChange={(v) => sub("answers", "work_authorized", v)} />
-        <YesNo label="Needs sponsorship" value={p.answers.needs_sponsorship} onChange={(v) => sub("answers", "needs_sponsorship", v)} />
-        <YesNo label="Willing to relocate" value={p.answers.willing_relocate} onChange={(v) => sub("answers", "willing_relocate", v)} />
-        <Field label="Salary expectation" value={p.answers.salary} onChange={(v) => sub("answers", "salary", v)} />
-        <Field label="Start date" value={p.answers.start_date} onChange={(v) => sub("answers", "start_date", v)} />
-        <Field label="How did you hear about us" value={p.answers.how_heard} onChange={(v) => sub("answers", "how_heard", v)} />
-      </div>
-
-      <h3>Cover letter</h3>
-      <Field label="Template text" area wide value={p.cover_letter} onChange={(v) => set("cover_letter", v)} />
-
-      <div className="row"><button className="btn btn-primary" onClick={save}>Save profile</button><span className="ok">{msg}</span></div>
-    </div>
   );
 }
 
@@ -212,10 +137,8 @@ export default function App() {
       <div className="workspace">
         <main className="main">
           {current ? (
-            <>
-              <button className="btn btn-sm" onClick={dup}>Duplicate profile</button>
-              <Editor profile={current} onSaved={load} onDeleted={async () => { const l = await load(); setSel(l[0]?.id ?? null); }} />
-            </>
+            <ProfileEditor profile={current} onSaved={load} onDuplicate={dup}
+              onDeleted={async () => { const l = await load(); setSel(l[0]?.id ?? null); }} />
           ) : <p>Create your first profile to get started.</p>}
         </main>
         <aside className="autofill" aria-label="Autofill"><AutofillPanel profiles={profiles} selectedId={sel} /></aside>
