@@ -1,7 +1,7 @@
 fastapi==0.165.0
 uvicorn[standard]==0.54.0
 python-multipart==0.0.34
-playwright==1.65.2
+playwright==1.65.3
 python-dotenv==1.2.4
 # FastAPI 0.165.0 calls an opentelemetry-api logger signature that 1.46 removed.
 opentelemetry-api==1.45.2
